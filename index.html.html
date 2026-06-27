@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Academic Profile</title>
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+</head>
+<body style="font-family: Arial, sans-serif; background-color: #f4f6f9; margin: 0; padding: 20px; display: flex; flex-direction: column; align-items: center;">
+
+    <header style="width: 100%; max-width: 500px; background-color: #1e3a8a; color: white; text-align: center; padding: 15px 0; border-radius: 8px 8px 0 0; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+        <h2 style="margin: 0; font-size: 22px;">Student Academic Portal</h2>
+    </header>
+
+    <div style="width: 100%; max-width: 500px; background-color: white; padding: 25px; box-sizing: border-box; border-radius: 0 0 8px 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.08); border: 1px solid #e5e7eb;">
+        <form id="academicForm" onsubmit="return false;">
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; font-weight: bold; margin-bottom: 5px; color: #374151;">Student Name:</label>
+                <input type="text" id="studentName" style="width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 4px; box-sizing: border-box; font-size: 14px;" placeholder="e.g. Ali Haider">
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; font-weight: bold; margin-bottom: 5px; color: #374151;">Roll Number:</label>
+                <input type="text" id="rollNumber" style="width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 4px; box-sizing: border-box; font-size: 14px;" placeholder="e.g. BC1234567">
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; font-weight: bold; margin-bottom: 5px; color: #374151;">Course Name:</label>
+                <input type="text" id="courseName" style="width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 4px; box-sizing: border-box; font-size: 14px;" placeholder="e.g. Fundamentals of front end development">
+            </div>
+
+            <button type="button" id="btnSearch" style="width: 100%; background-color: #2563eb; color: white; border: none; padding: 12px; font-size: 16px; font-weight: bold; border-radius: 4px; cursor: pointer; transition: background 0.2s;">Search</button>
+        </form>
+
+        <div id="loadingSection" style="display: none; text-align: center; margin-top: 20px; font-weight: bold; color: #4b5563;">
+            <span style="display: inline-block; margin-right: 8px;">🔄</span> Loading student data...
+        </div>
+    </div>
+
+    <div id="outputSection" style="display: none; width: 100%; max-width: 500px; background-color: #f0fdf4; margin-top: 25px; padding: 20px; box-sizing: border-box; border-radius: 8px; border-left: 6px solid #16a34a; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+        <h3 style="margin-top: 0; color: #14532d; font-size: 20px; border-bottom: 1px solid #bbf7d0; padding-bottom: 8px;">Student Details</h3>
+        
+        <p style="margin: 10px 0; color: #1f2937; font-size: 15px;"><strong style="color: #111827;">Name:</strong> <span id="outName"></span></p>
+        <p style="margin: 10px 0; color: #1f2937; font-size: 15px;"><strong style="color: #111827;">Roll Number:</strong> <span id="outRoll"></span></p>
+        <p style="margin: 10px 0; color: #1f2937; font-size: 15px;"><strong style="color: #111827;">Course:</strong> <span id="outCourse"></span></p>
+        <p style="margin: 10px 0; color: #1f2937; font-size: 14px; line-height: 1.4;"><strong style="color: #111827;">Date & Time:</strong> <span id="outDateTime" style="color: #4b5563;"></span></p>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            // Click event handling for the Search button
+            $('#btnSearch').click(function() {
+                // Accessing input values using jQuery selectors
+                var name = $('#studentName').val().trim();
+                var roll = $('#rollNumber').val().trim();
+                var course = $('#courseName').val().trim();
+
+                // Validation: Check if any field is empty
+                if (name === "" || roll === "" || course === "") {
+                    alert("Please fill all fields");
+                    return; // Prevent execution if validation fails
+                }
+
+                // If validation passes, hide old output and show loading feedback
+                $('#outputSection').hide();
+                $('#loadingSection').fadeIn(200);
+
+                // AJAX Simulation using setTimeout (2 seconds / 2000ms delay)
+                setTimeout(function() {
+                    // Hide loading section
+                    $('#loadingSection').hide();
+
+                    // Generate current date & time using JavaScript Date object
+                    var currentDateTime = new Date().toString();
+
+                    // Dynamically display student data into the output placeholders
+                    $('#outName').text(name);
+                    $('#outRoll').text(roll);
+                    $('#outCourse').text(course);
+                    $('#outDateTime').text(currentDateTime);
+
+                    // Dynamic Styling & UX Enhancement via jQuery Effects & Traversing
+                    // Animates the section view seamlessly using fadeIn()
+                    $('#outputSection').fadeIn(400);
+                    
+                }, 2000); 
+            });
+        });
+    </script>
+
+</body>
+</html>
